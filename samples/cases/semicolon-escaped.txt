@@ -1,0 +1,1 @@
+A6 64 ::1 rfc\;822.sample.test.

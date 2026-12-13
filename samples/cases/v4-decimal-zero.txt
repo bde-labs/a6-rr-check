@@ -1,0 +1,1 @@
+A6 64 ::192.0.2.010 name.sample.test.

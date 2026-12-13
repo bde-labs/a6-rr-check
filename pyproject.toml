@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "a6-rr-check"
+version = "0.1.0"
+requires-python = ">=3.9"
+license = "MIT"
+description = "Check one saved A6 line for a prefix length, an IPv6 address, and a prefix name."
+keywords = ["dns", "a6", "ipv6", "domain-name", "rfc2874", "prefix", "presentation"]
+
+[project.scripts]
+a6-rr-check = "a6_rr_check.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/bde-labs/a6-rr-check"
+Issues = "https://github.com/bde-labs/a6-rr-check/issues"
+
+[tool.setuptools]
+packages = ["a6_rr_check"]
