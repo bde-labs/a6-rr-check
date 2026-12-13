@@ -1,0 +1,1 @@
+A6 64 ::1 loc\046a.sample.test.

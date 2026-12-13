@@ -1,0 +1,681 @@
+[
+  {
+    "name": "clean-type",
+    "input": "A6 48 2001:db8:1:: prefix.sample.test.\n",
+    "exit": 0,
+    "stdout": "length: 48\naddress: 2001:db8:1::\nname: prefix.sample.test.\n",
+    "stderr": ""
+  },
+  {
+    "name": "failing-sample",
+    "input": "A6 48 2001:db8:1:: prefix.sample.test\n",
+    "exit": 1,
+    "stdout": "error bad-name\n",
+    "stderr": ""
+  },
+  {
+    "name": "clean-bare",
+    "input": "48 2001:db8:1:: prefix.sample.test.\n",
+    "exit": 0,
+    "stdout": "length: 48\naddress: 2001:db8:1::\nname: prefix.sample.test.\n",
+    "stderr": ""
+  },
+  {
+    "name": "clean-no-lf",
+    "input": "A6 48 2001:db8:1:: prefix.sample.test.",
+    "exit": 0,
+    "stdout": "length: 48\naddress: 2001:db8:1::\nname: prefix.sample.test.\n",
+    "stderr": ""
+  },
+  {
+    "name": "lowercase-type",
+    "input": "a6 48 2001:db8:1:: prefix.sample.test.\n",
+    "exit": 0,
+    "stdout": "length: 48\naddress: 2001:db8:1::\nname: prefix.sample.test.\n",
+    "stderr": ""
+  },
+  {
+    "name": "leading-spaces",
+    "input": "  A6   48   2001:db8:1::   prefix.sample.test.\n",
+    "exit": 0,
+    "stdout": "length: 48\naddress: 2001:db8:1::\nname: prefix.sample.test.\n",
+    "stderr": ""
+  },
+  {
+    "name": "length-zero",
+    "input": "A6 0 2001:db8::1\n",
+    "exit": 0,
+    "stdout": "length: 0\naddress: 2001:db8::1\nname: -\n",
+    "stderr": ""
+  },
+  {
+    "name": "length-zero-v4",
+    "input": "A6 0 ::192.0.2.10\n",
+    "exit": 0,
+    "stdout": "length: 0\naddress: ::192.0.2.10\nname: -\n",
+    "stderr": ""
+  },
+  {
+    "name": "length-128-name",
+    "input": "A6 128 name.sample.test.\n",
+    "exit": 0,
+    "stdout": "length: 128\naddress: -\nname: name.sample.test.\n",
+    "stderr": ""
+  },
+  {
+    "name": "length-128-both",
+    "input": "A6 128 :: name.sample.test.\n",
+    "exit": 0,
+    "stdout": "length: 128\naddress: ::\nname: name.sample.test.\n",
+    "stderr": ""
+  },
+  {
+    "name": "length-1",
+    "input": "A6 1 ::1 a.sample.test.\n",
+    "exit": 0,
+    "stdout": "length: 1\naddress: ::1\nname: a.sample.test.\n",
+    "stderr": ""
+  },
+  {
+    "name": "length-127",
+    "input": "A6 127 ::1 a.sample.test.\n",
+    "exit": 0,
+    "stdout": "length: 127\naddress: ::1\nname: a.sample.test.\n",
+    "stderr": ""
+  },
+  {
+    "name": "length-08",
+    "input": "A6 08 2001:db8::1 name.sample.test.\n",
+    "exit": 0,
+    "stdout": "length: 8\naddress: 2001:db8::1\nname: name.sample.test.\n",
+    "stderr": ""
+  },
+  {
+    "name": "length-0128",
+    "input": "A6 0128 :: name.sample.test.\n",
+    "exit": 0,
+    "stdout": "length: 128\naddress: ::\nname: name.sample.test.\n",
+    "stderr": ""
+  },
+  {
+    "name": "length-0000",
+    "input": "A6 0000 ::\n",
+    "exit": 0,
+    "stdout": "length: 0\naddress: ::\nname: -\n",
+    "stderr": ""
+  },
+  {
+    "name": "spaces",
+    "input": "A6 \t 48  2001:db8:1::\tprefix.sample.test.\n",
+    "exit": 0,
+    "stdout": "length: 48\naddress: 2001:db8:1::\nname: prefix.sample.test.\n",
+    "stderr": ""
+  },
+  {
+    "name": "eight-groups",
+    "input": "A6 64 2001:0db8:0000:0000:0000:0000:0000:0001 name.sample.test.\n",
+    "exit": 0,
+    "stdout": "length: 64\naddress: 2001:0db8:0000:0000:0000:0000:0000:0001\nname: name.sample.test.\n",
+    "stderr": ""
+  },
+  {
+    "name": "compress-end",
+    "input": "A6 64 1:2:3:4:5:6:7:: name.sample.test.\n",
+    "exit": 0,
+    "stdout": "length: 64\naddress: 1:2:3:4:5:6:7::\nname: name.sample.test.\n",
+    "stderr": ""
+  },
+  {
+    "name": "v4-six",
+    "input": "A6 64 0:0:0:0:0:0:192.0.2.10 name.sample.test.\n",
+    "exit": 0,
+    "stdout": "length: 64\naddress: 0:0:0:0:0:0:192.0.2.10\nname: name.sample.test.\n",
+    "stderr": ""
+  },
+  {
+    "name": "v4-compress",
+    "input": "A6 64 ::ffff:192.0.2.10 name.sample.test.\n",
+    "exit": 0,
+    "stdout": "length: 64\naddress: ::ffff:192.0.2.10\nname: name.sample.test.\n",
+    "stderr": ""
+  },
+  {
+    "name": "v4-upper",
+    "input": "A6 64 ::FFFF:192.0.2.20 name.sample.test.\n",
+    "exit": 0,
+    "stdout": "length: 64\naddress: ::FFFF:192.0.2.20\nname: name.sample.test.\n",
+    "stderr": ""
+  },
+  {
+    "name": "v4-embedded",
+    "input": "A6 64 1:2:3:4:5:6:192.0.2.10 name.sample.test.\n",
+    "exit": 0,
+    "stdout": "length: 64\naddress: 1:2:3:4:5:6:192.0.2.10\nname: name.sample.test.\n",
+    "stderr": ""
+  },
+  {
+    "name": "v4-decimal-zero",
+    "input": "A6 64 ::192.0.2.010 name.sample.test.\n",
+    "exit": 0,
+    "stdout": "length: 64\naddress: ::192.0.2.010\nname: name.sample.test.\n",
+    "stderr": ""
+  },
+  {
+    "name": "nonzero-prefix",
+    "input": "A6 32 2001:db8::1 name.sample.test.\n",
+    "exit": 0,
+    "stdout": "length: 32\naddress: 2001:db8::1\nname: name.sample.test.\n",
+    "stderr": ""
+  },
+  {
+    "name": "root-name",
+    "input": "A6 64 ::1 .\n",
+    "exit": 0,
+    "stdout": "length: 64\naddress: ::1\nname: .\n",
+    "stderr": ""
+  },
+  {
+    "name": "escape-letters",
+    "input": "A6 64 ::1 \\108\\111\\099.sample.test.\n",
+    "exit": 0,
+    "stdout": "length: 64\naddress: ::1\nname: loc.sample.test.\n",
+    "stderr": ""
+  },
+  {
+    "name": "quoted-concat",
+    "input": "A6 64 ::1 \"ab\".sample.test.\n",
+    "exit": 0,
+    "stdout": "length: 64\naddress: ::1\nname: ab.sample.test.\n",
+    "stderr": ""
+  },
+  {
+    "name": "quoted-dot",
+    "input": "A6 64 ::1 \"ab.\".\n",
+    "exit": 0,
+    "stdout": "length: 64\naddress: ::1\nname: ab\\046.\n",
+    "stderr": ""
+  },
+  {
+    "name": "escaped-dot",
+    "input": "A6 64 ::1 loc\\046a.sample.test.\n",
+    "exit": 0,
+    "stdout": "length: 64\naddress: ::1\nname: loc\\046a.sample.test.\n",
+    "stderr": ""
+  },
+  {
+    "name": "nul-octet",
+    "input": "A6 64 ::1 \\000.sample.test.\n",
+    "exit": 0,
+    "stdout": "length: 64\naddress: ::1\nname: \\000.sample.test.\n",
+    "stderr": ""
+  },
+  {
+    "name": "octet-255",
+    "input": "A6 64 ::1 \\255.sample.test.\n",
+    "exit": 0,
+    "stdout": "length: 64\naddress: ::1\nname: \\255.sample.test.\n",
+    "stderr": ""
+  },
+  {
+    "name": "semicolon-octet",
+    "input": "A6 64 ::1 \\059.sample.test.\n",
+    "exit": 0,
+    "stdout": "length: 64\naddress: ::1\nname: \\059.sample.test.\n",
+    "stderr": ""
+  },
+  {
+    "name": "paren-octet",
+    "input": "A6 64 ::1 \\040.sample.test.\n",
+    "exit": 0,
+    "stdout": "length: 64\naddress: ::1\nname: \\040.sample.test.\n",
+    "stderr": ""
+  },
+  {
+    "name": "at-label",
+    "input": "A6 64 ::1 @.\n",
+    "exit": 0,
+    "stdout": "length: 64\naddress: ::1\nname: \\064.\n",
+    "stderr": ""
+  },
+  {
+    "name": "star-label",
+    "input": "A6 64 ::1 *.\n",
+    "exit": 0,
+    "stdout": "length: 64\naddress: ::1\nname: \\042.\n",
+    "stderr": ""
+  },
+  {
+    "name": "hyphen-underscore",
+    "input": "A6 64 ::1 -a.b_.sample.test.\n",
+    "exit": 0,
+    "stdout": "length: 64\naddress: ::1\nname: -a.b_.sample.test.\n",
+    "stderr": ""
+  },
+  {
+    "name": "keep-case",
+    "input": "A6 64 ::1 Name.Sample.Test.\n",
+    "exit": 0,
+    "stdout": "length: 64\naddress: ::1\nname: Name.Sample.Test.\n",
+    "stderr": ""
+  },
+  {
+    "name": "backslash-label",
+    "input": "A6 64 ::1 \\\\.\n",
+    "exit": 0,
+    "stdout": "length: 64\naddress: ::1\nname: \\092.\n",
+    "stderr": ""
+  },
+  {
+    "name": "label-63",
+    "input": "A6 64 ::1 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.sample.test.\n",
+    "exit": 0,
+    "stdout": "length: 64\naddress: ::1\nname: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.sample.test.\n",
+    "stderr": ""
+  },
+  {
+    "name": "wire-255",
+    "input": "A6 64 ::1 a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.\n",
+    "exit": 0,
+    "stdout": "length: 64\naddress: ::1\nname: a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.\n",
+    "stderr": ""
+  },
+  {
+    "name": "later-a6-label",
+    "input": "A6 64 ::1 a6.sample.test.\n",
+    "exit": 0,
+    "stdout": "length: 64\naddress: ::1\nname: a6.sample.test.\n",
+    "stderr": ""
+  },
+  {
+    "name": "colon-name",
+    "input": "A6 128 ::1.\n",
+    "exit": 0,
+    "stdout": "length: 128\naddress: -\nname: \\058\\0581.\n",
+    "stderr": ""
+  },
+  {
+    "name": "bad-type-foo",
+    "input": "FOO 0 ::\n",
+    "exit": 1,
+    "stdout": "error bad-type\n",
+    "stderr": ""
+  },
+  {
+    "name": "bad-type-mx",
+    "input": "MX 64 ::1 name.sample.test.\n",
+    "exit": 1,
+    "stdout": "error bad-type\n",
+    "stderr": ""
+  },
+  {
+    "name": "bad-type-in",
+    "input": "IN 0 ::\n",
+    "exit": 1,
+    "stdout": "error bad-type\n",
+    "stderr": ""
+  },
+  {
+    "name": "bad-type-a",
+    "input": "A\n",
+    "exit": 1,
+    "stdout": "error bad-type\n",
+    "stderr": ""
+  },
+  {
+    "name": "bad-type-a61",
+    "input": "A61 0 ::\n",
+    "exit": 1,
+    "stdout": "error bad-type\n",
+    "stderr": ""
+  },
+  {
+    "name": "bad-type-6a",
+    "input": "6A 0 ::\n",
+    "exit": 1,
+    "stdout": "error bad-type\n",
+    "stderr": ""
+  },
+  {
+    "name": "bad-type-128a",
+    "input": "128a ::1 name.sample.test.\n",
+    "exit": 1,
+    "stdout": "error bad-type\n",
+    "stderr": ""
+  },
+  {
+    "name": "bad-type-wins",
+    "input": "FOO 999 ::1 name.sample.test.\n",
+    "exit": 1,
+    "stdout": "error bad-type\n",
+    "stderr": ""
+  },
+  {
+    "name": "lone-type",
+    "input": "A6\n",
+    "exit": 1,
+    "stdout": "error bad-shape\n",
+    "stderr": ""
+  },
+  {
+    "name": "missing-address",
+    "input": "A6 0\n",
+    "exit": 1,
+    "stdout": "error bad-shape\n",
+    "stderr": ""
+  },
+  {
+    "name": "missing-name-64",
+    "input": "A6 64 ::1\n",
+    "exit": 1,
+    "stdout": "error bad-shape\n",
+    "stderr": ""
+  },
+  {
+    "name": "missing-name-128",
+    "input": "A6 128\n",
+    "exit": 1,
+    "stdout": "error bad-shape\n",
+    "stderr": ""
+  },
+  {
+    "name": "name-at-zero",
+    "input": "A6 0 ::1 name.sample.test.\n",
+    "exit": 1,
+    "stdout": "error bad-shape\n",
+    "stderr": ""
+  },
+  {
+    "name": "extra-token",
+    "input": "A6 64 ::1 name.sample.test. extra\n",
+    "exit": 1,
+    "stdout": "error bad-shape\n",
+    "stderr": ""
+  },
+  {
+    "name": "empty",
+    "input": "",
+    "exit": 1,
+    "stdout": "error bad-shape\n",
+    "stderr": ""
+  },
+  {
+    "name": "spaces-only",
+    "input": " \t \n",
+    "exit": 1,
+    "stdout": "error bad-shape\n",
+    "stderr": ""
+  },
+  {
+    "name": "dotted-first",
+    "input": "prefix.sample.test.\n",
+    "exit": 1,
+    "stdout": "error bad-length\n",
+    "stderr": ""
+  },
+  {
+    "name": "ttl-first",
+    "input": "3600 0 ::\n",
+    "exit": 1,
+    "stdout": "error bad-length\n",
+    "stderr": ""
+  },
+  {
+    "name": "paren",
+    "input": "A6 64 ::1 name(sample.test.\n",
+    "exit": 1,
+    "stdout": "error bad-shape\n",
+    "stderr": ""
+  },
+  {
+    "name": "semicolon",
+    "input": "A6 64 ::1 name.sample.test. ; note\n",
+    "exit": 1,
+    "stdout": "error bad-shape\n",
+    "stderr": ""
+  },
+  {
+    "name": "semicolon-escaped",
+    "input": "A6 64 ::1 rfc\\;822.sample.test.\n",
+    "exit": 1,
+    "stdout": "error bad-shape\n",
+    "stderr": ""
+  },
+  {
+    "name": "plus-length",
+    "input": "A6 +8 ::1 name.sample.test.\n",
+    "exit": 1,
+    "stdout": "error bad-length\n",
+    "stderr": ""
+  },
+  {
+    "name": "minus-length",
+    "input": "-1 ::1 name.sample.test.\n",
+    "exit": 1,
+    "stdout": "error bad-length\n",
+    "stderr": ""
+  },
+  {
+    "name": "length-129",
+    "input": "A6 129 ::1 a.sample.test.\n",
+    "exit": 1,
+    "stdout": "error bad-length\n",
+    "stderr": ""
+  },
+  {
+    "name": "length-9999",
+    "input": "A6 9999 ::1 a.sample.test.\n",
+    "exit": 1,
+    "stdout": "error bad-length\n",
+    "stderr": ""
+  },
+  {
+    "name": "length-five",
+    "input": "A6 00000 ::\n",
+    "exit": 1,
+    "stdout": "error bad-length\n",
+    "stderr": ""
+  },
+  {
+    "name": "length-dot",
+    "input": "A6 8.0 ::1 name.sample.test.\n",
+    "exit": 1,
+    "stdout": "error bad-length\n",
+    "stderr": ""
+  },
+  {
+    "name": "fullwidth-digit",
+    "input": "A6 \uff10 ::1 name.sample.test.\n",
+    "exit": 1,
+    "stdout": "error bad-length\n",
+    "stderr": ""
+  },
+  {
+    "name": "slash",
+    "input": "A6 64 2001:db8::1/64 name.sample.test.\n",
+    "exit": 1,
+    "stdout": "error bad-address\n",
+    "stderr": ""
+  },
+  {
+    "name": "triple-colon",
+    "input": "A6 64 :::192.0.2.10 name.sample.test.\n",
+    "exit": 1,
+    "stdout": "error bad-address\n",
+    "stderr": ""
+  },
+  {
+    "name": "second-compress",
+    "input": "A6 64 1::2::3 name.sample.test.\n",
+    "exit": 1,
+    "stdout": "error bad-address\n",
+    "stderr": ""
+  },
+  {
+    "name": "pure-v4",
+    "input": "A6 64 192.0.2.10 name.sample.test.\n",
+    "exit": 1,
+    "stdout": "error bad-address\n",
+    "stderr": ""
+  },
+  {
+    "name": "octet-256",
+    "input": "A6 64 ::192.0.2.256 name.sample.test.\n",
+    "exit": 1,
+    "stdout": "error bad-address\n",
+    "stderr": ""
+  },
+  {
+    "name": "octet-four-digits",
+    "input": "A6 64 ::192.0.2.0255 name.sample.test.\n",
+    "exit": 1,
+    "stdout": "error bad-address\n",
+    "stderr": ""
+  },
+  {
+    "name": "hex-five",
+    "input": "A6 64 00000::1 name.sample.test.\n",
+    "exit": 1,
+    "stdout": "error bad-address\n",
+    "stderr": ""
+  },
+  {
+    "name": "address-before-name",
+    "input": "A6 64 not-an-address relative\n",
+    "exit": 1,
+    "stdout": "error bad-address\n",
+    "stderr": ""
+  },
+  {
+    "name": "relative",
+    "input": "A6 64 ::1 prefix.sample.test\n",
+    "exit": 1,
+    "stdout": "error bad-name\n",
+    "stderr": ""
+  },
+  {
+    "name": "origin-at",
+    "input": "A6 64 ::1 @\n",
+    "exit": 1,
+    "stdout": "error bad-name\n",
+    "stderr": ""
+  },
+  {
+    "name": "empty-label",
+    "input": "A6 64 ::1 a..b.sample.test.\n",
+    "exit": 1,
+    "stdout": "error bad-name\n",
+    "stderr": ""
+  },
+  {
+    "name": "label-64",
+    "input": "A6 64 ::1 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.sample.test.\n",
+    "exit": 1,
+    "stdout": "error bad-name\n",
+    "stderr": ""
+  },
+  {
+    "name": "wire-256",
+    "input": "A6 64 ::1 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd.\n",
+    "exit": 1,
+    "stdout": "error bad-name\n",
+    "stderr": ""
+  },
+  {
+    "name": "escape-256",
+    "input": "A6 64 ::1 \\256.sample.test.\n",
+    "exit": 1,
+    "stdout": "error bad-escape\n",
+    "stderr": ""
+  },
+  {
+    "name": "short-escape",
+    "input": "A6 64 ::1 \\12.sample.test.\n",
+    "exit": 1,
+    "stdout": "error bad-escape\n",
+    "stderr": ""
+  },
+  {
+    "name": "one-digit-escape",
+    "input": "A6 64 ::1 \\1.sample.test.\n",
+    "exit": 1,
+    "stdout": "error bad-escape\n",
+    "stderr": ""
+  },
+  {
+    "name": "dangling-escape",
+    "input": "A6 64 ::1 name.sample.test.\\\n",
+    "exit": 1,
+    "stdout": "error bad-escape\n",
+    "stderr": ""
+  },
+  {
+    "name": "blank-decimal",
+    "input": "A6 64 ::1 \\032.sample.test.\n",
+    "exit": 1,
+    "stdout": "error bad-name\n",
+    "stderr": ""
+  },
+  {
+    "name": "escaped-space",
+    "input": "A6 64 ::1 a\\ b.sample.test.\n",
+    "exit": 1,
+    "stdout": "error bad-name\n",
+    "stderr": ""
+  },
+  {
+    "name": "quoted-space",
+    "input": "A6 64 ::1 \"a b\".sample.test.\n",
+    "exit": 1,
+    "stdout": "error bad-name\n",
+    "stderr": ""
+  },
+  {
+    "name": "unclosed-quote",
+    "input": "A6 64 ::1 name\".sample.test.\n",
+    "exit": 1,
+    "stdout": "error bad-name\n",
+    "stderr": ""
+  },
+  {
+    "name": "unclosed-swallows",
+    "input": "A6 64 \"::1 name.sample.test.\n",
+    "exit": 1,
+    "stdout": "error bad-shape\n",
+    "stderr": ""
+  },
+  {
+    "name": "non-ascii",
+    "input": "A6 64 ::1 n\u00e4me.sample.test.\n",
+    "exit": 1,
+    "stdout": "error bad-name\n",
+    "stderr": ""
+  },
+  {
+    "name": "two-lines",
+    "input": "A6 48 2001:db8:1:: prefix.sample.test.\n\n",
+    "exit": 1,
+    "stdout": "error extra-line\n",
+    "stderr": ""
+  },
+  {
+    "name": "length-128-bare-address",
+    "input": "A6 128 ::1\n",
+    "exit": 1,
+    "stdout": "error bad-name\n",
+    "stderr": ""
+  },
+  {
+    "name": "class-word",
+    "input": "A6 IN 0 ::\n",
+    "exit": 1,
+    "stdout": "error bad-length\n",
+    "stderr": ""
+  },
+  {
+    "name": "quoted-empty-length",
+    "input": "A6 \"\" 2001:db8::1\n",
+    "exit": 1,
+    "stdout": "error bad-length\n",
+    "stderr": ""
+  }
+]
